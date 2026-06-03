@@ -4,8 +4,8 @@ A lightweight collaborative document editor — create rich-text documents, impo
 
 Built as a focused, production-shaped slice rather than a Google Docs clone. The goal was depth in a few areas (editing UX, sharing/access control, file import) over shallow coverage everywhere.
 
-**Live demo:** _<add your Vercel URL here>_
-**Walkthrough video:** see [`VIDEO.md`](./VIDEO.md)
+**Live demo:** https://docflow-rust.vercel.app
+**Walkthrough video:** https://www.loom.com/share/9df0b09d2b994e9da0b765887fb63e6a
 
 ---
 

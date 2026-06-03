@@ -1,6 +1,6 @@
 # Walkthrough video
 
-**Link:** _<paste your unlisted Loom / YouTube / Vimeo URL here>_
+**Link:** https://www.loom.com/share/9df0b09d2b994e9da0b765887fb63e6a
 
 Suggested 3–5 minute outline:
 1. **Main flow** — log in as Alex, create a document, format text (bold/italic/underline, headings, lists), rename it, refresh to show it persisted.

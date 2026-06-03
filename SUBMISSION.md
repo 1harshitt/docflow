@@ -3,17 +3,17 @@
 ## What's included
 | Item | Location |
 |---|---|
-| Source code | this repository / folder |
+| Source code | https://github.com/1harshitt/docflow |
 | Setup & run instructions | [`README.md`](./README.md) |
 | Architecture note | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
 | AI workflow note | [`AI_WORKFLOW.md`](./AI_WORKFLOW.md) |
-| Walkthrough video link | [`VIDEO.md`](./VIDEO.md) |
+| Walkthrough video (Loom) | https://www.loom.com/share/9df0b09d2b994e9da0b765887fb63e6a |
 | Automated tests | `src/lib/authz.test.ts`, `src/lib/convert.test.ts` (run `npm run test`) |
 | Database schema + seed | `prisma/schema.prisma`, `prisma/seed.ts` |
 | Environment template | `.env.example` |
 
 ## Live deployment
-- **URL:** _<add your Vercel URL>_
+- **URL:** https://docflow-rust.vercel.app
 - No payment or signup required to review.
 
 ## Test accounts (for the sharing flow)
