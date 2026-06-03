@@ -1,0 +1,12 @@
+Weekly Sync — Notes
+
+Attendees: Alex, Bailey
+
+Discussion:
+We reviewed the sharing flow and agreed view/edit roles are enough for v1.
+
+Action items:
+Ship the editor autosave.
+Write tests for access control.
+
+Next meeting: Friday.

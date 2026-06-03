@@ -1,0 +1,54 @@
+// DocFlow data model — intentionally minimal: 3 tables cover documents,
+// ownership, and sharing. Document.content holds sanitized HTML that is always
+// re-parsed through TipTap's schema on render (so stored markup can't execute).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  documents    Document[]      @relation("DocumentOwner")
+  shares       DocumentShare[]
+  createdAt    DateTime        @default(now())
+}
+
+model Document {
+  id        String          @id @default(cuid())
+  title     String          @default("Untitled document")
+  content   String          @default("<p></p>") // sanitized HTML
+  owner     User            @relation("DocumentOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   String
+  shares    DocumentShare[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([ownerId])
+}
+
+enum ShareRole {
+  VIEWER
+  EDITOR
+}
+
+// One row per (document, user) grant. Composite PK makes a grant idempotent and
+// prevents duplicate shares for the same person.
+model DocumentShare {
+  document   Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  documentId String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  role       ShareRole @default(VIEWER)
+  createdAt  DateTime  @default(now())
+
+  @@id([documentId, userId])
+  @@index([userId])
+}
